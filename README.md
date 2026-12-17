@@ -2,8 +2,11 @@
 
 **Never let a job application go quiet without you knowing.**
 
-When applications pile up, a list of companies doesn't tell you who needs a
-follow-up today. Nudge will turn application status changes into dated tasks.
+I already check my applications daily. When a reply takes weeks, I want to
+know which roles deserve attention and which can wait. Nudge will turn
+status changes into dated tasks and explain how a job fits my skills.
+
+[Read the interview findings, alternatives and proposed measures](docs/UNDERSTAND.md).
 
 ## Planned experience
 
@@ -16,7 +19,7 @@ message. Keyword rules will work without a model key. No automatic outreach.
 
 ## Project status
 
-Module 0 contains documentation and repository safeguards. There is no runnable
+Module 1 documents the problem and how to test it. There is no runnable
 app, live URL, Demo, screenshot or release yet. The planned judge path uses
 synthetic applications in an isolated workspace.
 
