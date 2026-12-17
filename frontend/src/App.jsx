@@ -256,7 +256,9 @@ export function Board() {
     </>
   );
 }
-import { Detail, Editor, Settings, Stats } from "./Pages";
+import { Detail, Editor, Settings } from "./Pages";
+import { lazy, Suspense } from "react";
+const Stats = lazy(() => import("./Stats"));
 export default function App() {
   const state = useLoad("/session"),
     [active, set] = useState();
@@ -303,7 +305,14 @@ export default function App() {
             <Route path="/board" element={<Board />} />
             <Route path="/new" element={<Editor />} />
             <Route path="/application/:id" element={<Detail />} />
-            <Route path="/stats" element={<Stats />} />
+            <Route
+              path="/stats"
+              element={
+                <Suspense fallback={<p>Loading…</p>}>
+                  <Stats />
+                </Suspense>
+              }
+            />
             <Route path="/settings" element={<Settings />} />
           </Routes>
         </main>

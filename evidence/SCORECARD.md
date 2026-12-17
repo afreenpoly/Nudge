@@ -15,3 +15,5 @@ Weights are from the brief. No points claimed.
 [Stage 3 evidence](stage-3-design.md)
 
 [Stage 4 evidence](stage-4-build.md)
+
+[Stage 5 evidence](stage-5-test.md)

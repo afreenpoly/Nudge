@@ -13,7 +13,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [x] M7 Job description analysis
 - [x] M8 Today and Board UI
 - [x] M9 Details, Settings, Stats and accessibility
-- [ ] M10 Coverage, failures and end-to-end flow
+- [x] M10 Coverage, failures and end-to-end flow
 - [ ] M11 Production hardening and rollback
 - [ ] M12 Operational evidence including a real week of usage
 - [ ] M13 Workflows, release packaging and hook review
@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M9 · add JD form, settings and weekly response breakdown
+18 December 2026 · M10 · verify calendar boundaries and full Demo flow
 
 ## Next up
 
-M10: run coverage and Playwright smoke checks. M4b remains open.
+M11: harden hosted configuration and prepare rollout checks.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

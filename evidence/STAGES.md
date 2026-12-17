@@ -9,7 +9,7 @@ Keep numeric IDs stable. Linked entries contain completed evidence.
 | 2 | Plan | M2 | [stage-2-plan.md](stage-2-plan.md) | stage/2-plan |
 | 3 | Design | M3 | [stage-3-design.md](stage-3-design.md) | stage/3-design |
 | 4 | Build | M4, M4b, M5–M9 | [stage-4-build.md](stage-4-build.md) | stage/4-build |
-| 5 | Test | M10 | stage-5-test.md | stage/5-test |
+| 5 | Test | M10 | [stage-5-test.md](stage-5-test.md) | stage/5-test |
 | 6 | Deploy | M11 | stage-6-deploy.md | stage/6-deploy |
 | 7 | Monitor | M12 | stage-7-monitor.md | stage/7-monitor |
 | 8 | Automate | M13 | stage-8-automate.md | stage/8-automate |
