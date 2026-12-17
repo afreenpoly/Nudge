@@ -161,9 +161,13 @@ def jd():
     cfg = current_app.config
     if ws.name == "demo":
         throttle("analysis", 5)
-    return analyze(
+    from .monitor import mark_analysis
+
+    result = analyze(
         text,
         settings_for(ws.id)["skills"],
         PROVIDERS.get(cfg.get("LLM_PROVIDER") or "groq"),
         cfg.get("LLM_API_KEY"),
     )
+    mark_analysis(ws.id, result["path"])
+    return result

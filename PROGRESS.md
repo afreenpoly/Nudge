@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M11 · require production credentials and gate rollout on CI
+18 December 2026 · M12 · record request IDs, cron history and owner metrics
 
 ## Next up
 
-M12: add cron history and privacy-safe metrics. Live verification pending sign-in.
+M13: add CI and scheduled workflows. Collect real usage for M12.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

@@ -9,6 +9,7 @@ from flask import abort, current_app, request, session
 
 from .api import Create, api, create_record, data, today
 from .models import Application, Setting, Workspace, db
+from .monitor import job
 
 lock = Lock()
 
@@ -114,8 +115,8 @@ def seed_demo(ws):
 
 
 @api.post("/internal/demo-reset")
+@job("demo-reset")
 def reset():
-    cron_auth()
     ws = db.session.scalar(
         db.select(Workspace).filter_by(name="demo").with_for_update()
     )
@@ -128,5 +129,4 @@ def reset():
         db.session.delete(prefs)
     db.session.flush()
     seed_demo(ws)
-    db.session.commit()
     return {"reset": True}

@@ -12,6 +12,7 @@ from . import jd as jd_routes  # noqa: F401
 from .api import api
 from .auth import seed_demo
 from .models import Workspace, db
+from .monitor import instrument
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -65,6 +66,7 @@ def create_app(config=None):
         return response
 
     Migrate(app, db, directory=str(ROOT / "backend/migrations"))
+    instrument(app)
     app.register_blueprint(api)
 
     @app.errorhandler(ValidationError)

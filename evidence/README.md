@@ -42,3 +42,5 @@ observed change, problems and fixes, checks and what to do differently.
 [Stage 5 evidence](stage-5-test.md)
 
 [Stage 6 evidence](stage-6-deploy.md)
+
+[Stage 7 evidence](stage-7-monitor.md)
