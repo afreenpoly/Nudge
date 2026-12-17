@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.exceptions import HTTPException
 
 from .api import api
+from .auth import seed_demo
 from .models import Workspace, db
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +28,13 @@ def create_app(config=None):
         MAX_CONTENT_LENGTH=200000,
     )
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY") or secrets.token_hex(32)
+    app.config.update(
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=os.getenv("COOKIE_SECURE") == "1",
+    )
+    for key in ("APP_PASSWORD", "CRON_TOKEN", "LLM_API_KEY", "LLM_PROVIDER"):
+        app.config[key] = os.getenv(key)
     app.config.update(config or {})
     db.init_app(app)
     Migrate(app, db, directory=str(ROOT / "backend/migrations"))
@@ -51,7 +59,11 @@ def create_app(config=None):
     def seed():
         for name in ["private", "demo"]:
             if not db.session.scalar(db.select(Workspace).filter_by(name=name)):
-                db.session.add(Workspace(name=name))
+                ws = Workspace(name=name)
+                db.session.add(ws)
+                db.session.flush()
+                if name == "demo":
+                    seed_demo(ws)
         db.session.commit()
 
     @app.get("/healthz")

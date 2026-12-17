@@ -9,7 +9,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [x] M4 Backend, schema, migrations and CRUD
 - [ ] M4b Minimal hosted application
 - [x] M5 Follow-up logic and Today
-- [ ] M6 Authentication and workspace isolation
+- [x] M6 Authentication and workspace isolation
 - [ ] M7 Job description analysis
 - [ ] M8 Today and Board UI
 - [ ] M9 Details, Settings, Stats and accessibility
@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M5 · schedule follow-ups and group due dates
+18 December 2026 · M6 · isolate owner sessions and resettable Demo
 
 ## Next up
 
-M6: add owner login, Demo reset and isolation tests.
+M7: implement JD analysis and mocked provider tests.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

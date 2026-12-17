@@ -18,7 +18,7 @@ def test_lifecycle(client, app):
         client.patch(url, json={"notes": "Check later"}).json["notes"] == "Check later"
     )
     assert len(client.get(path).json) == 1
-    assert client.delete(url).status_code == 200
+    assert client.delete(url, json={}).status_code == 200
     assert client.get(url).status_code == 404
 
 

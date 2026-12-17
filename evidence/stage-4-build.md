@@ -23,3 +23,9 @@ High recommended for local dates and idempotency.
 [Rules](../backend/app/rules.py) receive dates explicitly. [Tests](../backend/tests/test_rules.py) freeze a Friday, verify weekend handling and prove rejection retires snoozed work. Next time specify snooze behavior for overdue tasks earlier.
 
 The first clock patch resolved to the Flask blueprint. Explicit module lookup fixed the target.
+
+## M6 · isolate owner sessions and resettable Demo
+
+Medium recommended for routes and High for security review.
+
+[Auth](../backend/app/auth.py) uses scoped sessions. [Denial tests](../backend/tests/test_auth.py) target guessed IDs, the Demo cap, login bursts and resets. Server-local throttling resets on restart. Revisit if scaling past one worker.
