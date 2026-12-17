@@ -10,7 +10,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [ ] M4b Minimal hosted application
 - [x] M5 Follow-up logic and Today
 - [x] M6 Authentication and workspace isolation
-- [ ] M7 Job description analysis
+- [x] M7 Job description analysis
 - [ ] M8 Today and Board UI
 - [ ] M9 Details, Settings, Stats and accessibility
 - [ ] M10 Coverage, failures and end-to-end flow
@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M6 · isolate owner sessions and resettable Demo
+18 December 2026 · M7 · validate JD analysis and compute skill overlap locally
 
 ## Next up
 
-M7: implement JD analysis and mocked provider tests.
+M8: build Today and Board in frontend/src.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

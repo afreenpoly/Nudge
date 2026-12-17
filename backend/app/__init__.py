@@ -8,6 +8,7 @@ from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.exceptions import HTTPException
 
+from . import jd as jd_routes  # noqa: F401
 from .api import api
 from .auth import seed_demo
 from .models import Workspace, db

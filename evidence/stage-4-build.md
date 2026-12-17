@@ -29,3 +29,9 @@ The first clock patch resolved to the Flask blueprint. Explicit module lookup fi
 Medium recommended for routes and High for security review.
 
 [Auth](../backend/app/auth.py) uses scoped sessions. [Denial tests](../backend/tests/test_auth.py) target guessed IDs, the Demo cap, login bursts and resets. Server-local throttling resets on restart. Revisit if scaling past one worker.
+
+## M7 · validate JD analysis and compute skill overlap locally
+
+High recommended for untrusted input and Medium for adapter code.
+
+[Adapter](../backend/app/jd.py) and [fake provider](../backend/tests/test_jd.py) exercise malformed output, timeouts and recalculated scores without network. Keyword rules miss unfamiliar skills. Expand only with reported examples.
