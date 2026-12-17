@@ -1,11 +1,12 @@
-from datetime import date, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 from zoneinfo import ZoneInfo
 
 from flask import Blueprint, abort, current_app, request, session
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter, field_validator
 
-from .models import Application, StageEvent, Workspace, db
+from .models import Application, Followup, Setting, StageEvent, Workspace, db
+from .rules import DEFAULTS, bucket, draft, schedule
 
 api = Blueprint("api", __name__, url_prefix="/api")
 Status = Literal[
@@ -102,6 +103,28 @@ def move_to(app, change):
     app.status = change.status
     app.events.append(event)
     db.session.flush()
+    for task in app.tasks:
+        if task.status in ("pending", "snoozed"):
+            task.status = "skipped"
+    anchor = (
+        app.applied_date
+        if app.status == "Applied"
+        else (
+            change.interview_date if app.status in ("Interview", "Screening") else None
+        )
+        or today()
+    )
+    for kind, due in schedule(
+        app.status, anchor, settings_for(app.workspace_id)["days"]
+    ):
+        app.tasks.append(
+            Followup(
+                kind=kind,
+                due_date=due,
+                source_rule=f"{event.id}:{kind}",
+                message_draft=draft(app, kind),
+            )
+        )
 
 
 def create_record(ws, body):
@@ -159,3 +182,86 @@ def move(id):
     move_to(app, Move.model_validate(data()))
     db.session.commit()
     return dump(app)
+
+
+def settings_for(wid):
+    saved = db.session.get(Setting, f"prefs:{wid}")
+    return (
+        saved.value
+        if saved
+        else {
+            "days": DEFAULTS,
+            "skills": [
+                "Java",
+                "Python",
+                "React",
+                "Flask",
+                "SQL",
+                "MongoDB",
+                "TailwindCSS",
+                "C",
+                "C++",
+                "AI",
+                "DevOps",
+            ],
+        }
+    )
+
+
+@api.get("/today")
+def daily():
+    clock = today()
+    ws = workspace()
+    days = settings_for(ws.id)["days"]
+    zone = ZoneInfo(current_app.config["APP_TIMEZONE"])
+    result = {
+        "today": [],
+        "upcoming": [],
+        "overdue": [],
+        "stale": [],
+        "date": clock.isoformat(),
+    }
+    for app in db.session.scalars(scoped().options(db.selectinload(Application.tasks))):
+        info = {
+            "application_id": app.id,
+            "role": app.role,
+            "company": app.company,
+            "stage": app.status,
+        }
+        last = app.updated_at.replace(tzinfo=UTC).astimezone(zone).date()
+        if (
+            app.status not in ("Rejected", "Ghosted")
+            and (clock - last).days >= days["stale"]
+        ):
+            result["stale"].append(info)
+        for t in app.tasks:
+            group = bucket(t.due_date, clock)
+            if group and t.status in ("pending", "snoozed"):
+                result[group].append(dump(t) | info)
+    for key in ("today", "upcoming", "overdue"):
+        result[key].sort(key=lambda item: item["due_date"])
+    return result
+
+
+@api.post("/followups/<int:id>/<action>")
+def act(id, action):
+    task = db.session.scalar(
+        db.select(Followup)
+        .join(Application)
+        .where(Followup.id == id, Application.workspace_id == workspace().id)
+        .with_for_update()
+    ) or abort(404)
+    if task.status not in ("pending", "snoozed"):
+        abort(409)
+    if action == "snooze":
+        days = data().get("days", 1)
+        if type(days) is not int or not 1 <= days <= 365:
+            abort(400)
+        task.due_date = max(today(), task.due_date) + timedelta(days=days)
+        task.status = "snoozed"
+    elif action in ("done", "skip"):
+        task.status = {"done": "done", "skip": "skipped"}[action]
+    else:
+        abort(404)
+    db.session.commit()
+    return dump(task)

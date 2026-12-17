@@ -8,7 +8,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [x] M3 Contracts, diagrams, decisions and wireframes
 - [x] M4 Backend, schema, migrations and CRUD
 - [ ] M4b Minimal hosted application
-- [ ] M5 Follow-up logic and Today
+- [x] M5 Follow-up logic and Today
 - [ ] M6 Authentication and workspace isolation
 - [ ] M7 Job description analysis
 - [ ] M8 Today and Board UI
@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M4b · serve React and database readiness from Flask
+18 December 2026 · M5 · schedule follow-ups and group due dates
 
 ## Next up
 
-M5: implement calendar rules in backend/app/rules.py. Hosting still requires sign-in.
+M6: add owner login, Demo reset and isolation tests.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

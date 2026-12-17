@@ -15,3 +15,11 @@ Medium recommended for CRUD and validation.
 Medium recommended to integrate the build.
 
 [Container](../Dockerfile) and [Blueprint](../render.yaml) package one service. Render requested sign-in and Docker was unavailable locally. Keep the deployment milestone open. Next time check account access before the build.
+
+## M5 · schedule follow-ups and group due dates
+
+High recommended for local dates and idempotency.
+
+[Rules](../backend/app/rules.py) receive dates explicitly. [Tests](../backend/tests/test_rules.py) freeze a Friday, verify weekend handling and prove rejection retires snoozed work. Next time specify snooze behavior for overdue tasks earlier.
+
+The first clock patch resolved to the Flask blueprint. Explicit module lookup fixed the target.
