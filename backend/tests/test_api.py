@@ -37,3 +37,7 @@ def test_validation(client, bad):
     r = client.post(path, json=record | bad)
     assert r.status_code == 400 and "message" in r.json["error"]
     assert client.get(path).json == []
+
+
+def test_health(client):
+    assert client.get("/healthz").json == {"status": "ok"}

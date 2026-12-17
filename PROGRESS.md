@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M4 · add scoped application API, schema and event history
+18 December 2026 · M4b · serve React and database readiness from Flask
 
 ## Next up
 
-M4b: serve Vite output and add container health checks.
+M5: implement calendar rules in backend/app/rules.py. Hosting still requires sign-in.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

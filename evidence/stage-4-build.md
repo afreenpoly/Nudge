@@ -9,3 +9,9 @@ Prompt excerpt from the brief — “build in small verified steps”.
 Medium recommended for CRUD and validation.
 
 [API](../backend/app/api.py) and [tests](../backend/tests/test_api.py). Ran db init, migrate, upgrade and seed on disposable SQLite. Ruff flagged import order and UTC syntax, corrected with --fix. Repeated moves exercise idempotency. Next time add the lint config up front.
+
+## M4b · serve React and database readiness from Flask
+
+Medium recommended to integrate the build.
+
+[Container](../Dockerfile) and [Blueprint](../render.yaml) package one service. Render requested sign-in and Docker was unavailable locally. Keep the deployment milestone open. Next time check account access before the build.

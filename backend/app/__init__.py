@@ -2,7 +2,7 @@ import os
 import secrets
 from pathlib import Path
 
-from flask import Flask
+from flask import Flask, abort, send_from_directory
 from flask_migrate import Migrate
 from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
@@ -53,5 +53,19 @@ def create_app(config=None):
             if not db.session.scalar(db.select(Workspace).filter_by(name=name)):
                 db.session.add(Workspace(name=name))
         db.session.commit()
+
+    @app.get("/healthz")
+    def health():
+        db.session.execute(db.text("SELECT 1"))
+        return {"status": "ok"}
+
+    @app.get("/")
+    @app.get("/<path:path>")
+    def ui(path=""):
+        if path.startswith("api/"):
+            abort(404)
+        return send_from_directory(
+            ROOT / "frontend/dist", path if path.startswith("assets/") else "index.html"
+        )
 
     return app
