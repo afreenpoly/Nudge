@@ -1,0 +1,57 @@
+import os
+import secrets
+from pathlib import Path
+
+from flask import Flask
+from flask_migrate import Migrate
+from pydantic import ValidationError
+from sqlalchemy.exc import SQLAlchemyError
+from werkzeug.exceptions import HTTPException
+
+from .api import api
+from .models import Workspace, db
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def create_app(config=None):
+    app = Flask(__name__, static_folder=None)
+    url = os.getenv("DATABASE_URL") or "sqlite:///nudge.db"
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            url = "postgresql+psycopg://" + url[len(prefix) :]
+    app.config.update(
+        SQLALCHEMY_DATABASE_URI=url,
+        SQLALCHEMY_ENGINE_OPTIONS={"pool_pre_ping": True},
+        APP_TIMEZONE=os.getenv("APP_TIMEZONE") or "Asia/Kolkata",
+        MAX_CONTENT_LENGTH=200000,
+    )
+    app.config["SECRET_KEY"] = os.getenv("SECRET_KEY") or secrets.token_hex(32)
+    app.config.update(config or {})
+    db.init_app(app)
+    Migrate(app, db, directory=str(ROOT / "backend/migrations"))
+    app.register_blueprint(api)
+
+    @app.errorhandler(ValidationError)
+    def invalid(exc):
+        return {
+            "error": {"code": "validation", "message": "Check the submitted fields."}
+        }, 400
+
+    @app.errorhandler(HTTPException)
+    def http(exc):
+        return {"error": {"code": str(exc.code), "message": exc.name}}, exc.code
+
+    @app.errorhandler(SQLAlchemyError)
+    def storage(exc):
+        db.session.rollback()
+        return {"error": {"code": "storage", "message": "Storage unavailable."}}, 503
+
+    @app.cli.command("seed")
+    def seed():
+        for name in ["private", "demo"]:
+            if not db.session.scalar(db.select(Workspace).filter_by(name=name)):
+                db.session.add(Workspace(name=name))
+        db.session.commit()
+
+    return app

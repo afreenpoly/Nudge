@@ -1,0 +1,11 @@
+# Stage 4 evidence
+
+Owner confirmed Astra 6.3 with High effort for this session. Recommendations below describe task fit.
+
+Prompt excerpt from the brief — “build in small verified steps”.
+
+## M4 · add scoped application API, schema and event history
+
+Medium recommended for CRUD and validation.
+
+[API](../backend/app/api.py) and [tests](../backend/tests/test_api.py). Ran db init, migrate, upgrade and seed on disposable SQLite. Ruff flagged import order and UTC syntax, corrected with --fix. Repeated moves exercise idempotency. Next time add the lint config up front.

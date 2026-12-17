@@ -6,7 +6,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [x] M1 Owner interview and problem evidence
 - [x] M2 Four-week milestones and risks
 - [x] M3 Contracts, diagrams, decisions and wireframes
-- [ ] M4 Backend, schema, migrations and CRUD
+- [x] M4 Backend, schema, migrations and CRUD
 - [ ] M4b Minimal hosted application
 - [ ] M5 Follow-up logic and Today
 - [ ] M6 Authentication and workspace isolation
@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M3 · Specify transitions, workspace isolation and daily decisions
+18 December 2026 · M4 · add scoped application API, schema and event history
 
 ## Next up
 
-M4: implement backend/app, migrations and backend/tests.
+M4b: serve Vite output and add container health checks.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

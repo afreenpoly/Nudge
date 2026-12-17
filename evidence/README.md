@@ -36,3 +36,5 @@ observed change, problems and fixes, checks and what to do differently.
 [Stage 2 evidence](stage-2-plan.md)
 
 [Stage 3 evidence](stage-3-design.md)
+
+[Stage 4 evidence](stage-4-build.md)
