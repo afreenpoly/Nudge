@@ -47,3 +47,5 @@ Medium recommended for responsive UI and component checks.
 Medium recommended for React forms and cohort queries.
 
 [Screens](../frontend/src/Pages.jsx) and [API tests](../backend/tests/test_api.py) keep first replies distinct from application cohorts. A move through two response stages counts once. Revisit richer history only after observing actual use.
+
+Commits in order · [0ccd8b4](https://github.com/afreenpoly/Nudge/commit/0ccd8b4) · [c124cb4](https://github.com/afreenpoly/Nudge/commit/c124cb4) · [391dbee](https://github.com/afreenpoly/Nudge/commit/391dbee) · [11c5335](https://github.com/afreenpoly/Nudge/commit/11c5335) · [6f114d6](https://github.com/afreenpoly/Nudge/commit/6f114d6) · [8919485](https://github.com/afreenpoly/Nudge/commit/8919485) · [6e733a5](https://github.com/afreenpoly/Nudge/commit/6e733a5)

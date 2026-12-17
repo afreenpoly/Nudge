@@ -27,11 +27,13 @@ integrations. Review provider quotas again before provisioning.
 [Interview findings and comparison](../docs/UNDERSTAND.md) ·
 [Stage evidence and Git references](stage-1-understand.md)
 
-## Future entries
+## Reading the evidence
 
-Link each completed entry here. Include goal, artifacts, commit and tag
-links, model and effort rationale, capability and why it fit, a prompt and
-observed change, problems and fixes, checks and what to do differently.
+Use the register to distinguish published tags from partial entries.
+M2 onward used the owner-confirmed Astra 6.3 High session. The instruction
+“Go ahead and complete all the module” authorized continuing across modules.
+We retained local checks and documented missing cloud proof rather than
+estimating operational results. [Progress](../PROGRESS.md) tracks remaining work.
 
 [Stage 2 evidence](stage-2-plan.md)
 
@@ -46,3 +48,15 @@ observed change, problems and fixes, checks and what to do differently.
 [Stage 7 evidence](stage-7-monitor.md)
 
 [Stage 8 evidence](stage-8-automate.md)
+
+## Submission preparation
+
+Reviewed the [synthetic capture](screenshots/today.png) against the
+[judge route](../docs/DEMO.md). The [recovery checklist](../docs/RETURNING.md)
+separates local state from the planned hosted database. A verified public
+URL, observation week and final downloadable release are still outstanding.
+Next time start the account checks before local development.
+
+The staged guard passed the synthetic rejection test in M0. A scan using
+the same credential patterns found no matches across the 17 commits through
+1237f4b. Pattern matching cannot establish the absence of all private data.

@@ -21,11 +21,24 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M13 · verify the image and schedule authenticated jobs
+18 December 2026 · M14 documentation and synthetic capture prepared.
+CI passed on 1237f4b including Compose startup. The local app, 35 backend tests, 3 UI tests and one Playwright flow passed.
+Stage 4 still needs the M4b live result. M11–M14 are partially implemented.
+Use the confirmed Astra 6.3 High session only for work already logged.
+
+### Run this checkout in PowerShell
+
+```powershell
+.\.venv\app\Scripts\python.exe -m flask --app backend.app db upgrade
+.\.venv\app\Scripts\python.exe -m flask --app backend.app seed
+.\.venv\app\Scripts\python.exe -m flask --app backend.app run
+```
+
+These commands assume the local SQLite default. For a new clone see README.md.
 
 ## Next up
 
-M14: check CI, document Demo and prepare the release checklist.
+M4b and M11 first. Finish Render and Neon sign-in, then follow docs/DEPLOY.md on new free resources. Verify the live origin, update README.md and this file, check Actions and smoke-test a fresh Demo. Collect seven dated owner observations in docs/MONITORING.md before closing M12. Verify schedules, tags and the release bundle before publishing v1.0.0.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

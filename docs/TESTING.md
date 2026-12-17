@@ -27,3 +27,13 @@ Coverage includes mocked outages, duplicate moves, late tasks, local
 midnight, cross-workspace access and invalid provider output. The browser uses
 a built Vite bundle served by Flask. This run does not verify Postgres,
 Docker, real providers, hosting or assistive technology. Repeat after changes.
+
+## After instrumentation
+
+On 18 December the Windows rerun passed 35 backend tests with 518/546
+statements covered (94.87%). The rules module retained full statement
+coverage. Three Vitest tests and one Chromium flow also passed.
+
+[GitHub CI for 1237f4b](https://github.com/afreenpoly/Nudge/actions/runs/50149083960)
+passed on Linux, including the Docker Compose build, service startup,
+readiness request and SPA root check. This was a disposable CI environment.
