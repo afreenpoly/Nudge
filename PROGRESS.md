@@ -5,7 +5,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [x] M0 Repository safeguards, documentation and provider checks
 - [x] M1 Owner interview and problem evidence
 - [x] M2 Four-week milestones and risks
-- [ ] M3 Contracts, diagrams, decisions and wireframes
+- [x] M3 Contracts, diagrams, decisions and wireframes
 - [ ] M4 Backend, schema, migrations and CRUD
 - [ ] M4b Minimal hosted application
 - [ ] M5 Follow-up logic and Today
@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M2 · Schedule delivery around seven days of use
+18 December 2026 · M3 · Specify transitions, workspace isolation and daily decisions
 
 ## Next up
 
-M3: write docs/DESIGN.md and docs/ARCHITECTURE.md. Review ADR 0001.
+M4: implement backend/app, migrations and backend/tests.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

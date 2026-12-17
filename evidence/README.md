@@ -34,3 +34,5 @@ links, model and effort rationale, capability and why it fit, a prompt and
 observed change, problems and fixes, checks and what to do differently.
 
 [Stage 2 evidence](stage-2-plan.md)
+
+[Stage 3 evidence](stage-3-design.md)
