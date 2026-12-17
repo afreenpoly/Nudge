@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+if git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.env($|\.)|\.(key|pem)$' | grep -Ev '(^|/)\.env\.example$' >/dev/null
+then
+    echo "Blocked private configuration or key file." >&2
+    exit 1
+fi
+# Inspect index contents only. Never print matched values.
+pattern='-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{30,}|postgres(ql)?://[^ /]+:[^ /]+@|^[[:space:]]*(export[[:space:]]+)?[A-Z0-9_]*(PASSWORD|TOKEN|SECRET|API_KEY|SECRET_KEY|DATABASE_URL|DSN)[[:space:]]*=[[:space:]]*[^[:space:]]'
+if git grep --cached -IqiE -e "$pattern" --
+then
+    echo "Possible credential in index. Review staged content privately." >&2
+    exit 1
+else
+    result=$?
+    [ "$result" -eq 1 ] || exit "$result"
+fi
