@@ -1,0 +1,26 @@
+name: demo-reset
+on:
+  schedule:
+    - cron: '45 18 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: demo-reset
+jobs:
+  post:
+    if: vars.SCHEDULES_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Wake and call service
+        env:
+          ORIGIN: ${{ vars.APP_URL }}
+          AUTH: ${{ secrets.CRON_TOKEN }}
+        run: |
+          set -eu
+          [[ "$ORIGIN" =~ ^https://[a-z0-9-]+\.onrender\.com$ ]]
+          test -n "$AUTH"
+          curl -fsS --max-time 90 --retry 2 --retry-all-errors "$ORIGIN/healthz" -o /dev/null
+          status=$(curl -fsS --max-time 60 -X POST -H "X-Cron-Token: $AUTH" "$ORIGIN/api/internal/demo-reset" -o /dev/null -w '%{http_code}')
+          test "$status" = 200
+      - if: failure()
+        run: echo "::error::demo-reset failed. Check service health and cron history."

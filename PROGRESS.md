@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M12 · record request IDs, cron history and owner metrics
+18 December 2026 · M13 · verify the image and schedule authenticated jobs
 
 ## Next up
 
-M13: add CI and scheduled workflows. Collect real usage for M12.
+M14: check CI, document Demo and prepare the release checklist.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

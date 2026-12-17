@@ -12,6 +12,6 @@ Keep numeric IDs stable. Linked entries contain completed evidence.
 | 5 | Test | M10 | [stage-5-test.md](stage-5-test.md) | stage/5-test |
 | 6 | Deploy | M11 | [stage-6-deploy.md](stage-6-deploy.md) | stage/6-deploy |
 | 7 | Monitor | M12 | [stage-7-monitor.md](stage-7-monitor.md) | stage/7-monitor |
-| 8 | Automate | M13 | stage-8-automate.md | stage/8-automate |
+| 8 | Automate | M13 | [stage-8-automate.md](stage-8-automate.md) | stage/8-automate |
 
 M0 precedes the stages. M14 targets v1.0.0.

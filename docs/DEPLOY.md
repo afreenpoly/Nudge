@@ -96,7 +96,7 @@ Use a new database only. Stop at any card request or paid-plan prompt.
    CRON_TOKEN secret, and the variable APP_URL (public HTTPS origin without
    a trailing slash). Never store the deploy hook in a variable or the repo.
    Successful main CI triggers the hook. Check the deployed commit in Render.
-6. Manually dispatch the digest and check /api/metrics while signed in as
+6. Set the Actions variable SCHEDULES_ENABLED to true. Manually dispatch the digest and check /api/metrics while signed in as
    owner. Test Demo reset only with disposable data. Confirm a scheduled run
    separately. Monitor usage before enabling optional services.
 
