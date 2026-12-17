@@ -32,3 +32,5 @@ integrations. Review provider quotas again before provisioning.
 Link each completed entry here. Include goal, artifacts, commit and tag
 links, model and effort rationale, capability and why it fit, a prompt and
 observed change, problems and fixes, checks and what to do differently.
+
+[Stage 2 evidence](stage-2-plan.md)

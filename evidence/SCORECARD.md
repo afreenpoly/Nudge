@@ -9,3 +9,5 @@
 | Problem and originality | 10 | [Interview, alternatives and proposed measures](../docs/UNDERSTAND.md) | Working rules and JD feature, timed comparison with existing table |
 
 Weights are from the brief. No points claimed.
+
+[Stage 2 evidence](stage-2-plan.md)

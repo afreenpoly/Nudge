@@ -4,7 +4,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 - [x] M0 Repository safeguards, documentation and provider checks
 - [x] M1 Owner interview and problem evidence
-- [ ] M2 Four-week milestones and risks
+- [x] M2 Four-week milestones and risks
 - [ ] M3 Contracts, diagrams, decisions and wireframes
 - [ ] M4 Backend, schema, migrations and CRUD
 - [ ] M4b Minimal hosted application
@@ -21,15 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · Confirmed Nudge and the workshop labels. Verified hook
-setup in Git Bash on Windows. Used the supplied interview to document
-[the problem](docs/UNDERSTAND.md) and [stage 1 evidence](evidence/stage-1-understand.md).
-No missed follow-ups reported. The question is whether a daily decision
-takes less time than in the existing table. No app or measured baseline yet.
+18 December 2026 · M2 · Schedule delivery around seven days of use
 
 ## Next up
 
-Wait for explicit **go** before M2. Start in PowerShell at the project root.
+M3: write docs/DESIGN.md and docs/ARCHITECTURE.md. Review ADR 0001.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md
@@ -40,23 +36,15 @@ git remote -v
 Get-Content -Encoding UTF8 evidence/STAGES.md, evidence/MODEL_LOG.md
 Get-Content -Encoding UTF8 docs/UNDERSTAND.md, docs/DEPLOY.md
 ```
-
-Verify origin, ask the model and effort question and log the answer. Recommend
-High for the four-week schedule, dependencies and risk trade-offs. Write
-docs/PLAN.md and evidence/stage-2-plan.md. Reserve time for a week of real
-observations before submission. Update the register, index, scorecard and
-this file. Run the available gates, commit and verify before tagging and pushing.
+Follow AGENTS.md, confirm session settings and run available gates before commits.
 
 ## Known issues
 
-- Email postponed. Revisit ADR 0001 in M3 with runner-based email and an
-  HTTPS email API as options. No email work in M1 or M2.
-- The most time-consuming pain is search filtering. Job fetching remains out
-  of scope. All proposed success targets still need validation.
-- No app or live URL yet. Keep private data off the public skeleton before M6.
-- The secret guard uses patterns and needs activation on each new clone.
+- No verified live URL or seven-day observations yet. Cardless free plans only.
+- Email deferred. Job fetching remains outside scope.
+- Enable the repository hook on each clone.
 
 ## Decisions pending for me
 
-Authorize M2 with “go” and share available hours and blocked dates for the
-schedule. No hosting or dependency changes authorized yet.
+Owner approved project-local dependencies and new cardless free services.
+Confirm real usage observations before closing stage 7.
