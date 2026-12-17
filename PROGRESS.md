@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M10 · verify calendar boundaries and full Demo flow
+18 December 2026 · M11 · require production credentials and gate rollout on CI
 
 ## Next up
 
-M11: harden hosted configuration and prepare rollout checks.
+M12: add cron history and privacy-safe metrics. Live verification pending sign-in.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

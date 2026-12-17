@@ -1,0 +1,23 @@
+name: Deploy after CI
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency: nudge-production
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_sha == github.sha
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger configured service
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::Deploy hook not configured"
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 60 -X POST "$HOOK" -o /dev/null

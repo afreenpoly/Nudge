@@ -69,3 +69,43 @@ and consume database compute if health checks query Postgres.
 [Sentry Developer](https://sentry.io/pricing/) lists 5,000 errors and 5 GB
 of logs. Keep disabled until sensitive fields are excluded. Prefer local
 structured logs and cron history first.
+
+## First rollout
+
+18 December 2026 recheck of the linked pricing pages confirmed the Render
+750-hour allowance and Neon's cardless Free offering. No live URL verified.
+Use a new database only. Stop at any card request or paid-plan prompt.
+
+1. Create one Free Neon project for Nudge. Choose a region close to Render.
+   Select the new database and direct connection with TLS. Keep the connection
+   string in the service environment only. Never put it in Git or Actions logs.
+2. In Render choose New → Blueprint, connect only afreenpoly/Nudge on main
+   and review [render.yaml](../render.yaml). Confirm Free web service, Docker,
+   /healthz and no paid resources. Auto-deploy is disabled to wait for CI.
+3. Supply DATABASE_URL, a strong APP_PASSWORD and independent random
+   CRON_TOKEN. Let Render generate SECRET_KEY. COOKIE_SECURE must be 1.
+   Leave the model key unset for the first smoke test. Initial creation
+   triggers an image build. Startup upgrades the schema before seeding missing
+   workspaces. Existing Demo edits survive restarts until a reset.
+4. Open /healthz and expect HTTP 200 and status ok. In a fresh browser, visit
+   /, choose Explore Demo, check a draft and move a synthetic row. Sign out
+   and confirm /api/applications returns 401. Verify private login separately.
+   Record the public origin in README and PROGRESS after verification.
+5. In repository Settings → Secrets and variables → Actions, create the
+   secret RENDER_DEPLOY_HOOK from the service's deploy hook, the matching
+   CRON_TOKEN secret, and the variable APP_URL (public HTTPS origin without
+   a trailing slash). Never store the deploy hook in a variable or the repo.
+   Successful main CI triggers the hook. Check the deployed commit in Render.
+6. Manually dispatch the digest and check /api/metrics while signed in as
+   owner. Test Demo reset only with disposable data. Confirm a scheduled run
+   separately. Monitor usage before enabling optional services.
+
+## Failure and rollback
+
+If deployment fails, inspect the build and migration step without sharing raw
+logs. Pause the hook by removing its secret. Verify the last healthy Git SHA.
+Use Render's previous successful deploy only if the current schema is backward
+compatible. Otherwise prepare a forward fix and test on a disposable database.
+Before any real migration, get approval and verify a restorable backup.
+Never automatically downgrade a live database. Recheck health, sign-in,
+workspace isolation and scheduled calls after recovery.

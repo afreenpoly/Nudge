@@ -41,3 +41,14 @@ def test_skip_and_closed_task(client):
     assert client.post(url + "snooze", json={"days": 0}).status_code == 400
     assert client.post(url + "skip", json={}).json["status"] == "skipped"
     assert client.post(url + "done", json={}).status_code == 409
+
+
+def test_hosted(monkeypatch):
+    import pytest
+
+    from backend.app import create_app
+
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    with pytest.raises(RuntimeError):
+        create_app()

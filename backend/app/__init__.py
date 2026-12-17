@@ -37,7 +37,33 @@ def create_app(config=None):
     for key in ("APP_PASSWORD", "CRON_TOKEN", "LLM_API_KEY", "LLM_PROVIDER"):
         app.config[key] = os.getenv(key)
     app.config.update(config or {})
+    if (
+        os.getenv("RENDER") == "true"
+        and not app.testing
+        and (
+            not url.startswith("postgresql+psycopg://")
+            or not all(
+                os.getenv(k) for k in ("SECRET_KEY", "APP_PASSWORD", "CRON_TOKEN")
+            )
+            or not app.config["SESSION_COOKIE_SECURE"]
+        )
+    ):
+        raise RuntimeError("Hosted environment is incomplete")
     db.init_app(app)
+
+    @app.after_request
+    def protect(response):
+        response.headers.update(
+            {
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "no-referrer",
+                "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+            }
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
     Migrate(app, db, directory=str(ROOT / "backend/migrations"))
     app.register_blueprint(api)
 
