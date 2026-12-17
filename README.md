@@ -35,7 +35,15 @@ SQLAlchemy will support local SQLite and hosted Postgres. See the
 
 ## Working on the repository
 
-In PowerShell run `git config --local core.hooksPath .githooks` after cloning.
+After each new clone, run these commands from the repository root in
+PowerShell or Git Bash. The setting applies only to this clone.
+
+```sh
+git config core.hooksPath .githooks
+git hook run pre-commit
+```
+
+The second command should exit successfully on a clean checkout.
 The hook checks common credential patterns and private filenames. Review
 changes manually too. Keep [.env.example](.env.example) free of secrets.
 Setup, test and deployment instructions will follow verified implementations.
