@@ -22,6 +22,11 @@ metadata writes. Retried with scoped permissions. Remote HEAD and main were empt
 Next time, check outbound network restrictions before selecting optional
 integrations. Review provider quotas again before provisioning.
 
+## Stage 1 · 18 December 2026
+
+[Interview findings and comparison](../docs/UNDERSTAND.md) ·
+[Stage evidence and Git references](stage-1-understand.md)
+
 ## Future entries
 
 Link each completed entry here. Include goal, artifacts, commit and tag

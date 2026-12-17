@@ -1,11 +1,11 @@
 # Lifecycle register
 
-Provisional labels live here. Keep numeric IDs stable. Preserve published tags
-and file links if workshop labels change. No stage has been completed yet.
+The owner confirmed these workshop labels on 18 December 2026.
+Keep numeric IDs stable. Linked entries contain completed evidence.
 
-| ID | Label | Modules | Planned evidence file | Planned tag |
+| ID | Label | Modules | Evidence file | Tag |
 | --- | --- | --- | --- | --- |
-| 1 | Understand | M1 | stage-1-understand.md | stage/1-understand |
+| 1 | Understand | M1 | [stage-1-understand.md](stage-1-understand.md) | stage/1-understand |
 | 2 | Plan | M2 | stage-2-plan.md | stage/2-plan |
 | 3 | Design | M3 | stage-3-design.md | stage/3-design |
 | 4 | Build | M4, M4b, M5–M9 | stage-4-build.md | stage/4-build |

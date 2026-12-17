@@ -3,7 +3,7 @@
 Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 - [x] M0 Repository safeguards, documentation and provider checks
-- [ ] M1 Owner interview and problem evidence
+- [x] M1 Owner interview and problem evidence
 - [ ] M2 Four-week milestones and risks
 - [ ] M3 Contracts, diagrams, decisions and wireframes
 - [ ] M4 Backend, schema, migrations and CRUD
@@ -21,35 +21,42 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-17 December 2026 · M0 only. Verified empty origin and main. Added the working
-agreement, MIT license, starter README, blank environment template, local
-secret guard, [provider findings](docs/DEPLOY.md) and [evidence](evidence/README.md).
-Synthetic rejection and clean-index checks passed. Application gates do not exist yet.
+18 December 2026 · Confirmed Nudge and the workshop labels. Verified hook
+setup in Git Bash on Windows. Used the supplied interview to document
+[the problem](docs/UNDERSTAND.md) and [stage 1 evidence](evidence/stage-1-understand.md).
+No missed follow-ups reported. The question is whether a daily decision
+takes less time than in the existing table. No app or measured baseline yet.
 
 ## Next up
 
-Wait for explicit **go** before M1. Start in PowerShell at the project root.
+Wait for explicit **go** before M2. Start in PowerShell at the project root.
 
 ```powershell
-Get-Content AGENTS.md, PROGRESS.md
+Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md
 git status
 git log --oneline -10
 git rev-parse --show-toplevel
 git remote -v
-Get-Content evidence/STAGES.md, evidence/MODEL_LOG.md
+Get-Content -Encoding UTF8 evidence/STAGES.md, evidence/MODEL_LOG.md
+Get-Content -Encoding UTF8 docs/UNDERSTAND.md, docs/DEPLOY.md
 ```
 
 Verify origin, ask the model and effort question and log the answer. Recommend
-high effort for interview synthesis and competitor comparison. Ask at most five
-questions before writing docs/UNDERSTAND.md and the entry named in register
-row 1. Update the evidence index, scorecard and this file. Verify before tagging.
+High for the four-week schedule, dependencies and risk trade-offs. Write
+docs/PLAN.md and evidence/stage-2-plan.md. Reserve time for a week of real
+observations before submission. Update the register, index, scorecard and
+this file. Run the available gates, commit and verify before tagging and pushing.
 
 ## Known issues
 
-- Render Free blocks Gmail SMTP. Use Today. Recheck quotas before provisioning.
+- Email postponed. Revisit ADR 0001 in M3 with runner-based email and an
+  HTTPS email API as options. No email work in M1 or M2.
+- The most time-consuming pain is search filtering. Job fetching remains out
+  of scope. All proposed success targets still need validation.
 - No app or live URL yet. Keep private data off the public skeleton before M6.
 - The secret guard uses patterns and needs activation on each new clone.
 
 ## Decisions pending for me
 
-Authorize M1 with “go”. No hosting or dependency changes authorized yet.
+Authorize M2 with “go” and share available hours and blocked dates for the
+schedule. No hosting or dependency changes authorized yet.
