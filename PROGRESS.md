@@ -11,7 +11,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [x] M5 Follow-up logic and Today
 - [x] M6 Authentication and workspace isolation
 - [x] M7 Job description analysis
-- [ ] M8 Today and Board UI
+- [x] M8 Today and Board UI
 - [ ] M9 Details, Settings, Stats and accessibility
 - [ ] M10 Coverage, failures and end-to-end flow
 - [ ] M11 Production hardening and rollback
@@ -21,11 +21,11 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M7 · validate JD analysis and compute skill overlap locally
+18 December 2026 · M8 · connect Today and Board to scoped sessions
 
 ## Next up
 
-M8: build Today and Board in frontend/src.
+M9: add forms, settings and statistics.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

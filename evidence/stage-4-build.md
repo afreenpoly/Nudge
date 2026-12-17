@@ -35,3 +35,9 @@ Medium recommended for routes and High for security review.
 High recommended for untrusted input and Medium for adapter code.
 
 [Adapter](../backend/app/jd.py) and [fake provider](../backend/tests/test_jd.py) exercise malformed output, timeouts and recalculated scores without network. Keyword rules miss unfamiliar skills. Expand only with reported examples.
+
+## M8 · connect Today and Board to scoped sessions
+
+Medium recommended for responsive UI and component checks.
+
+[React client](../frontend/src/App.jsx) and [component tests](../frontend/tests/app.test.jsx) exercise entry, quiet-day feedback and status changes. Used buttons for touch and keyboard. Detail and statistics follow in M9.
