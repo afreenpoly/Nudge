@@ -16,7 +16,7 @@
     "recharts": "^3"
   },
   "devDependencies": {
-    "vite": "^7",
+    "vite": "^8",
     "@vitejs/plugin-react": "^5",
     "tailwindcss": "^4",
     "@tailwindcss/vite": "^4",
