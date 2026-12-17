@@ -256,6 +256,7 @@ export function Board() {
     </>
   );
 }
+import { Detail, Editor, Settings, Stats } from "./Pages";
 export default function App() {
   const state = useLoad("/session"),
     [active, set] = useState();
@@ -300,7 +301,10 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Today />} />
             <Route path="/board" element={<Board />} />
-            <Route path="*" element={<Board />} />
+            <Route path="/new" element={<Editor />} />
+            <Route path="/application/:id" element={<Detail />} />
+            <Route path="/stats" element={<Stats />} />
+            <Route path="/settings" element={<Settings />} />
           </Routes>
         </main>
       </div>

@@ -41,3 +41,19 @@ def test_validation(client, bad):
 
 def test_health(client):
     assert client.get("/healthz").json == {"status": "ok"}
+
+
+def test_stats_and_settings(client):
+    prefs = client.get("/api/settings").json
+    prefs["days"]["nudge"] = 2
+    assert client.put("/api/settings", json=prefs).json == prefs
+    a = client.post(path, json=record | {"status": "Applied"}).json
+    url = f"{path}/{a['id']}"
+    assert client.get("/api/today").json["upcoming"][0]["kind"] == "nudge"
+    for status in ("Interview", "Offer"):
+        client.post(url + "/move", json={"status": status})
+    stats = client.get("/api/stats").json
+    assert stats["replies"] == stats["sent"] == 1
+    assert stats["sources"][0]["rate"] == 100
+    client.post("/api/demo", json={})
+    assert client.get("/api/settings").json["days"]["nudge"] == 7

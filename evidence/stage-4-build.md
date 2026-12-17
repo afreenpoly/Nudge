@@ -41,3 +41,9 @@ High recommended for untrusted input and Medium for adapter code.
 Medium recommended for responsive UI and component checks.
 
 [React client](../frontend/src/App.jsx) and [component tests](../frontend/tests/app.test.jsx) exercise entry, quiet-day feedback and status changes. Used buttons for touch and keyboard. Detail and statistics follow in M9.
+
+## M9 · add JD form, settings and weekly response breakdown
+
+Medium recommended for React forms and cohort queries.
+
+[Screens](../frontend/src/Pages.jsx) and [API tests](../backend/tests/test_api.py) keep first replies distinct from application cohorts. A move through two response stages counts once. Revisit richer history only after observing actual use.

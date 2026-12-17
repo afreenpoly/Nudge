@@ -265,3 +265,57 @@ def act(id, action):
         abort(404)
     db.session.commit()
     return dump(task)
+
+
+class Preferences(Input):
+    days: dict[str, int]
+    skills: list[str] = Field(max_length=60)
+
+
+@api.route("/settings", methods=["GET", "PUT"])
+def settings():
+    wid = workspace().id
+    if request.method == "PUT":
+        prefs = Preferences.model_validate(data())
+        if (
+            set(prefs.days) != set(DEFAULTS)
+            or any(not 1 <= v <= 365 for v in prefs.days.values())
+            or any(not s or len(s) > 60 for s in prefs.skills)
+        ):
+            abort(400)
+        db.session.merge(Setting(key=f"prefs:{wid}", value=prefs.model_dump()))
+        db.session.commit()
+    return settings_for(wid)
+
+
+@api.get("/stats")
+def stats():
+    end = today()
+    start = end - timedelta(days=6)
+    zone = ZoneInfo(current_app.config["APP_TIMEZONE"])
+    groups = {}
+    replies = 0
+    for app in db.session.scalars(
+        scoped().options(db.selectinload(Application.events))
+    ):
+        responses = [
+            e.at.replace(tzinfo=UTC).astimezone(zone).date()
+            for e in app.events
+            if e.to_status in ("Screening", "Interview", "Offer", "Rejected")
+        ]
+        if responses and start <= min(responses) <= end:
+            replies += 1
+        if app.applied_date and start <= app.applied_date <= end:
+            row = groups.setdefault(
+                app.source, {"source": app.source, "sent": 0, "answered": 0}
+            )
+            row["sent"] += 1
+            row["answered"] += bool(responses)
+            row["rate"] = round(100 * row["answered"] / row["sent"])
+    return {
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "sent": sum(row["sent"] for row in groups.values()),
+        "replies": replies,
+        "sources": list(groups.values()),
+    }
