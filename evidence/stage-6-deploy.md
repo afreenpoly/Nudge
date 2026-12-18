@@ -1,5 +1,13 @@
 # Stage 6 evidence
 
+## Hosting preflight · 18 December 2026
+
+The Nudge Neon Free project is in Singapore. The production branch showed
+an empty public schema. The [Blueprint](../render.yaml) specifies Singapore
+because [Render defaults to Oregon](https://render.com/docs/blueprint-spec)
+and fixes the region at creation. Three generated values keep credentials
+out of the repository. The direct database URL still needs secure entry.
+
 Owner confirmed Astra 6.3 with High effort for this session. Recommendations below describe task fit.
 
 Prompt excerpt from the brief — “build in small verified steps”.

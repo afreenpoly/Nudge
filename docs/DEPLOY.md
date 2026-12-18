@@ -82,8 +82,10 @@ Use a new database only. Stop at any card request or paid-plan prompt.
 2. In Render choose New → Blueprint, connect only afreenpoly/Nudge on main
    and review [render.yaml](../render.yaml). Confirm Free web service, Docker,
    /healthz and no paid resources. Auto-deploy is disabled to wait for CI.
-3. Supply DATABASE_URL, a strong APP_PASSWORD and independent random
-   CRON_TOKEN. Let Render generate SECRET_KEY. COOKIE_SECURE must be 1.
+3. Supply DATABASE_URL only in the Blueprint form. Render generates independent
+   APP_PASSWORD, CRON_TOKEN and SECRET_KEY values on first creation. Retrieve
+   the owner password privately in the service Environment panel and store
+   it in a password manager. COOKIE_SECURE must be 1.
    Leave the model key unset for the first smoke test. Initial creation
    triggers an image build. Startup upgrades the schema before seeding missing
    workspaces. Existing Demo edits survive restarts until a reset.

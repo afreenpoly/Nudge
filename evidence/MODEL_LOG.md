@@ -21,4 +21,6 @@
 | 2026-12-18 | 8 | M13 | verify the image and schedule authenticated jobs | Astra 6.3 | High | Owner confirmed session. Low recommended for boilerplate, Medium for workflow validation. | [Workflows](../docs/AUTOMATION.md) and [Make targets](../Makefile) cover verification and conditional rollout. Cron uses a separate wake request to avoid replaying a destructive reset. First scheduled call requires hosted secrets. Confirm Actions runs before closing. | N, no switch reported |
 | 2026-12-18 | Submission | M14 | Walkthrough, recovery and evidence review | Astra 6.3 | High | Owner confirmed session. Medium recommended for review. | Local proof available. Live and release proof pending. | N, no switch reported |
 
+| 2026-12-18 | 4, 6 | M4b, M11 | Hosting preflight | Astra 6.3 | High | Owner confirmed session. High for secret handling and database targeting. | Checked Neon region and schema, aligned Blueprint and generated credentials. | N, no switch reported |
+
 M0 owner's reason for selecting Medium is unknown, user to fill.

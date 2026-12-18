@@ -21,7 +21,9 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · M14 documentation and synthetic capture prepared.
+18 December 2026 · Hosting preflight. Neon Free in Singapore showed an empty
+public schema in Nudge. The Blueprint now matches its region and generates
+owner, session and cron secrets. M14 documentation and capture prepared.
 CI passed on 1237f4b including Compose startup. The local app, 35 backend tests, 3 UI tests and one Playwright flow passed.
 Stage 4 still needs the M4b live result. M11–M14 are partially implemented.
 Use the confirmed Astra 6.3 High session only for work already logged.
@@ -38,7 +40,11 @@ These commands assume the local SQLite default. For a new clone see README.md.
 
 ## Next up
 
-M4b and M11 first. Finish Render and Neon sign-in, then follow docs/DEPLOY.md on new free resources. Verify the live origin, update README.md and this file, check Actions and smoke-test a fresh Demo. Collect seven dated owner observations in docs/MONITORING.md before closing M12. Verify schedules, tags and the release bundle before publishing v1.0.0.
+M4b and M11 first. Use the new Nudge Neon project and confirm Render access.
+Follow docs/DEPLOY.md, verify the live origin, update README.md and this file,
+check Actions and smoke-test a fresh Demo. Collect seven dated owner observations
+in docs/MONITORING.md before closing M12. Verify schedules, tags and the release
+bundle before publishing v1.0.0.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md
