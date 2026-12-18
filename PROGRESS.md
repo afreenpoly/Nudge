@@ -38,9 +38,16 @@ These commands assume the local SQLite default. For a new clone see README.md.
 
 ## Next up
 
-M12: collect seven dated owner observations
-in docs/MONITORING.md before closing M12. Verify schedules, tags and the release
-bundle before publishing v1.0.0.
+M13: verify GitHub Actions runs with event schedule for demo-reset and
+daily-digest. Earliest expected slots are 19 December 2026 at 00:15 and
+09:00 IST respectively. Check owner metrics against actual completion times.
+Record links in evidence/stage-8-automate.md and docs/AUTOMATION.md.
+
+M12: ask the owner for seven real days of anonymous observations using
+docs/MONITORING.md and update evidence/stage-7-monitor.md. Do not infer
+usage from cron runs. Complete outstanding stage tags only after their checks.
+M14: refresh the scorecard, verify release readiness and test the downloaded
+v1.0.0 bundle after the release job runs.
 
 ```powershell
 Get-Content -Encoding UTF8 AGENTS.md, PROGRESS.md

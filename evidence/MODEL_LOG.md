@@ -24,5 +24,6 @@
 | 2026-12-18 | 4 | M4b | Live service | Astra 6.3 | High | Owner confirmed. High for credential review, Medium recommended for rollout. | Checked empty Neon schema and verified Render health and shared Demo. | N, no change |
 | 2026-12-18 | 6 | M11 | Verify production rollout | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Render confirmed f725641 after CI. Owner metrics accessible and denied to Demo. | N, no switch reported |
 | 2026-12-18 | 7 | M12 | Live cron baseline | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Two successful manual heartbeats and Demo denial verified. Trial outstanding. | N, no switch reported |
+| 2026-12-18 | 8 | M13 | Configure and dispatch scheduled workflows | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Both manual jobs passed. Automatic triggers await their first slots. | N, no switch reported |
 
 M0 owner's reason for selecting Medium is unknown, user to fill.
