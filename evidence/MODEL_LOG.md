@@ -25,5 +25,6 @@
 | 2026-12-18 | 6 | M11 | Verify production rollout | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Render confirmed f725641 after CI. Owner metrics accessible and denied to Demo. | N, no switch reported |
 | 2026-12-18 | 7 | M12 | Live cron baseline | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Two successful manual heartbeats and Demo denial verified. Trial outstanding. | N, no switch reported |
 | 2026-12-18 | 8 | M13 | Configure and dispatch scheduled workflows | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Both manual jobs passed. Automatic triggers await their first slots. | N, no switch reported |
+| 2026-12-18 | Submission | M14 | Hosted submission review | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Updated checklist with live proof and retained outstanding observations, scheduling evidence and release. | N, no switch reported |
 
 M0 owner's reason for selecting Medium is unknown, user to fill.

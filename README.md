@@ -26,7 +26,8 @@ message. Keyword rules work without a model key. No automatic outreach.
 
 ## Project status
 
-Demo verified locally and on Render. Final v1.0.0 release pending. [Current checklist](PROGRESS.md).
+Demo verified locally and on Render. [Both scheduled jobs passed manual checks](docs/AUTOMATION.md).
+Automatic trigger evidence, a real observation week and v1.0.0 are pending. [Current checklist](PROGRESS.md).
 
 ![Today with synthetic Demo tasks](evidence/screenshots/today.png)
 

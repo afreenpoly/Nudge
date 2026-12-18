@@ -53,10 +53,26 @@ estimating operational results. [Progress](../PROGRESS.md) tracks remaining work
 
 Reviewed the [synthetic capture](screenshots/today.png) against the
 [judge route](../docs/DEMO.md). The [recovery checklist](../docs/RETURNING.md)
-separates local state from the planned hosted database. A verified public
-URL, observation week and final downloadable release are still outstanding.
+separates local state from the hosted database. [Live Demo](https://nudge-swtl.onrender.com/)
+and [rollout proof](stage-6-deploy.md) are available. The observation week,
+first automatic runs and final downloadable release are outstanding.
 Next time start the account checks before local development.
 
 The staged guard passed the synthetic rejection test in M0. A scan using
 the same credential patterns found no matches across the 17 commits through
 1237f4b. Pattern matching cannot establish the absence of all private data.
+
+## Readiness review · 18 December 2026
+
+- Public repository with commit history, root instructions and tags for stages 1–6.
+- Eight entries available, with real-use results and timer evidence still pending.
+  The unconfirmed M1 effort remains unknown, user to fill.
+- Verified [public Demo](https://nudge-swtl.onrender.com/), private access,
+  signed-out denial, JD fallback, [CI](https://github.com/afreenpoly/Nudge/actions/runs/50236257037)
+  and both [manual jobs](../docs/AUTOMATION.md). Cold-start delay is a documented
+  provider estimate. No measured cold start or recovery time claimed.
+- Release preparation uses a tracked-file archive. Test the published bundle
+  in a fresh extraction after the v1.0.0 workflow. A preview ZIP is not
+  the final GitHub release.
+- Privacy review covers staged credential patterns and synthetic fixtures.
+  Review release contents and history again at sign-off. No scope additions.

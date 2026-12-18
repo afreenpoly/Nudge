@@ -1,8 +1,8 @@
 # Hosting feasibility
 
 Checked official documentation on 17 December 2026. These are published
-allowances. No account, API, deployment or live traffic was tested. Recheck
-before M4b and M11. Except where specified, account eligibility, card checks
+allowances. The initial review used documentation only. The production
+checks below were performed on 18 December. Except where specified, account eligibility, card checks
 and account-specific quotas are **unknown, user to fill**. Avoid paid upgrades,
 billing details and metered overages.
 
