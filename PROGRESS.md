@@ -23,7 +23,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 18 December 2026 · [Live Nudge](https://nudge-swtl.onrender.com/) deployed from 2814f0e. Verified /healthz and synthetic Demo on Render Free with Neon Free in Singapore. GitHub repository secrets configured.
 CI passed on 1237f4b including Compose startup. The local app, 35 backend tests, 3 UI tests and one Playwright flow passed.
-Stage 4 and M11 complete. Live f725641 followed green CI via the deploy hook. Owner access and Demo separation verified.
+Two manual job runs recorded in production. Stage 4 and M11 complete. Live f725641 followed green CI via the deploy hook. Owner access and Demo separation verified.
 Use the confirmed Astra 6.3 High session only for work already logged.
 
 ### Run this checkout in PowerShell
@@ -38,7 +38,7 @@ These commands assume the local SQLite default. For a new clone see README.md.
 
 ## Next up
 
-M12: verify production cron history against GitHub Actions. Collect seven dated owner observations
+M12: collect seven dated owner observations
 in docs/MONITORING.md before closing M12. Verify schedules, tags and the release
 bundle before publishing v1.0.0.
 
