@@ -49,3 +49,14 @@ Medium recommended for React forms and cohort queries.
 [Screens](../frontend/src/Pages.jsx) and [API tests](../backend/tests/test_api.py) keep first replies distinct from application cohorts. A move through two response stages counts once. Revisit richer history only after observing actual use.
 
 Commits in order · [0ccd8b4](https://github.com/afreenpoly/Nudge/commit/0ccd8b4) · [c124cb4](https://github.com/afreenpoly/Nudge/commit/c124cb4) · [391dbee](https://github.com/afreenpoly/Nudge/commit/391dbee) · [11c5335](https://github.com/afreenpoly/Nudge/commit/11c5335) · [6f114d6](https://github.com/afreenpoly/Nudge/commit/6f114d6) · [8919485](https://github.com/afreenpoly/Nudge/commit/8919485) · [6e733a5](https://github.com/afreenpoly/Nudge/commit/6e733a5)
+
+## M4b completion · 18 December 2026
+
+The owner requested deployment after sign-in. Checked the empty Neon public
+schema, transferred the direct TLS URL through the Blueprint form and
+verified the Render Free service in Singapore. The generated credentials
+stay out of version control. [Service](https://nudge-swtl.onrender.com/)
+returned an operational [health check](https://nudge-swtl.onrender.com/healthz).
+Demo opened without login and displayed the seeded Board and a draft.
+[First hosted revision](https://github.com/afreenpoly/Nudge/commit/2814f0e)
+· [Stage snapshot](https://github.com/afreenpoly/Nudge/tree/stage/4-build).

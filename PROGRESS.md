@@ -7,7 +7,7 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 - [x] M2 Four-week milestones and risks
 - [x] M3 Contracts, diagrams, decisions and wireframes
 - [x] M4 Backend, schema, migrations and CRUD
-- [ ] M4b Minimal hosted application
+- [x] M4b Minimal hosted application
 - [x] M5 Follow-up logic and Today
 - [x] M6 Authentication and workspace isolation
 - [x] M7 Job description analysis
@@ -21,11 +21,9 @@ Workshop 17 December 2026 · Confirmed deadline 15 January 2027
 
 ## Last session
 
-18 December 2026 · Hosting preflight. Neon Free in Singapore showed an empty
-public schema in Nudge. The Blueprint now matches its region and generates
-owner, session and cron secrets. M14 documentation and capture prepared.
+18 December 2026 · [Live Nudge](https://nudge-swtl.onrender.com/) deployed from 2814f0e. Verified /healthz and synthetic Demo on Render Free with Neon Free in Singapore. GitHub repository secrets configured.
 CI passed on 1237f4b including Compose startup. The local app, 35 backend tests, 3 UI tests and one Playwright flow passed.
-Stage 4 still needs the M4b live result. M11–M14 are partially implemented.
+Stage 4 complete. M11–M14 have outstanding checks.
 Use the confirmed Astra 6.3 High session only for work already logged.
 
 ### Run this checkout in PowerShell
@@ -40,9 +38,7 @@ These commands assume the local SQLite default. For a new clone see README.md.
 
 ## Next up
 
-M4b and M11 first. Use the new Nudge Neon project and confirm Render access.
-Follow docs/DEPLOY.md, verify the live origin, update README.md and this file,
-check Actions and smoke-test a fresh Demo. Collect seven dated owner observations
+M11: complete live smoke checks and verify CI-triggered deployment per docs/DEPLOY.md. Collect seven dated owner observations
 in docs/MONITORING.md before closing M12. Verify schedules, tags and the release
 bundle before publishing v1.0.0.
 
@@ -59,7 +55,7 @@ Follow AGENTS.md, confirm session settings and run available gates before commit
 
 ## Known issues
 
-- No verified live URL or seven-day observations yet. Cardless free plans only.
+- Seven-day usage observations outstanding. Cardless free plans only.
 - Email deferred. Job fetching remains outside scope.
 - Enable the repository hook on each clone.
 

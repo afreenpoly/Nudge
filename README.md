@@ -2,6 +2,12 @@
 
 **Never let a job application go quiet without you knowing.**
 
+[Open Nudge](https://nudge-swtl.onrender.com/) · [Demo walkthrough](docs/DEMO.md)
+· [Health](https://nudge-swtl.onrender.com/healthz)
+
+Select **Explore Demo** on the live page. No account required. Allow about
+a minute for the free service to wake.
+
 I already check my applications daily. When a reply takes weeks, I want to
 know which roles deserve attention and which can wait. Nudge turns
 status changes into dated tasks and explains how a job fits my skills.
@@ -10,7 +16,7 @@ status changes into dated tasks and explains how a job fits my skills.
 
 ## Try the Demo in 60 seconds
 
-After starting locally, choose **Explore Demo**. Open the first overdue
+On the live page or after starting locally, choose **Explore Demo**. Open the first overdue
 reminder, expand its draft, copy the message and click Done. Visit Board,
 choose Interview for an Applied role and click Move. Return to Today to
 see the new tasks. Use synthetic data only. Demo changes are shared.
@@ -20,8 +26,7 @@ message. Keyword rules work without a model key. No automatic outreach.
 
 ## Project status
 
-Local Demo verified in Chromium. Hosted URL, public Demo and v1.0.0
-release remain pending. [Current checklist](PROGRESS.md).
+Demo verified locally and on Render. Final v1.0.0 release pending. [Current checklist](PROGRESS.md).
 
 ![Today with synthetic Demo tasks](evidence/screenshots/today.png)
 

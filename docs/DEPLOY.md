@@ -73,7 +73,7 @@ structured logs and cron history first.
 ## First rollout
 
 18 December 2026 recheck of the linked pricing pages confirmed the Render
-750-hour allowance and Neon's cardless Free offering. No live URL verified.
+750-hour allowance and Neon's cardless Free offering. [Live Nudge](https://nudge-swtl.onrender.com/) was verified on 18 December 2026. Both resources are in Singapore.
 Use a new database only. Stop at any card request or paid-plan prompt.
 
 1. Create one Free Neon project for Nudge. Choose a region close to Render.
