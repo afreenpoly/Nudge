@@ -1,6 +1,6 @@
 # Two-minute walkthrough
 
-Use a fresh browser and the [local instructions](../README.md). For the
+Open [the live app](https://nudge-swtl.onrender.com/) in a fresh browser or follow the [local instructions](../README.md). For the
 expected examples use a freshly seeded database. Public Demo edits are shared.
 
 1. **0:00** Select Explore Demo. Read the overdue and due counts aloud. Open

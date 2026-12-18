@@ -102,6 +102,22 @@ Use a new database only. Stop at any card request or paid-plan prompt.
    owner. Test Demo reset only with disposable data. Confirm a scheduled run
    separately. Monitor usage before enabling optional services.
 
+## Production acceptance · 18 December 2026
+
+The first Blueprint deployment used 2814f0e on Docker Free in Singapore.
+After [CI passed](https://github.com/afreenpoly/Nudge/actions/runs/50236257037),
+the [deploy workflow](https://github.com/afreenpoly/Nudge/actions/runs/50236431021)
+called the service hook. Render marked f725641 live with trigger Deploy Hook.
+The observed build and rollout times were 70 s for initial provisioning
+and 56.1 s for the second deployment. These are deployment durations.
+A sleeping-service wake time has not been measured.
+
+Checked /healthz, Demo sign-in, draft display, a Saved → Applied move and
+the resulting task on Today. Signing out returned 401 at /api/applications.
+Owner login opened /api/metrics and a Demo session received 403 there.
+The hosted walkthrough JD returned 67% overlap via local fallback. No live
+model provider or email was enabled. No destructive rollback drill was run.
+
 ## Failure and rollback
 
 If deployment fails, inspect the build and migration step without sharing raw

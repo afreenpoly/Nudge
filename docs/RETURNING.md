@@ -8,7 +8,7 @@
 - **5–10 min.** Look for the verified origin in README or Render. Request
   /healthz and wait through a cold start. A database query wakes idle Neon.
   For a persistent 503 check project suspension, transfer and compute limits,
-  DATABASE_URL and migration logs. No verified live URL yet.
+  DATABASE_URL and migration logs. [Production health](https://nudge-swtl.onrender.com/healthz).
 - **10–15 min.** Try Demo in a private browser. After owner sign-in inspect
   /api/metrics. In Actions select each disabled schedule and Enable workflow.
   Check APP_URL and SCHEDULES_ENABLED, then dispatch daily-digest manually.

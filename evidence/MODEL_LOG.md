@@ -22,5 +22,6 @@
 | 2026-12-18 | Submission | M14 | Walkthrough, recovery and evidence review | Astra 6.3 | High | Owner confirmed session. Medium recommended for review. | Local proof available. Live and release proof pending. | N, no switch reported |
 | 2026-12-18 | 4, 6 | M4b, M11 | Hosting preflight | Astra 6.3 | High | Owner confirmed session. High for secret handling and database targeting. | Checked Neon region and schema, aligned Blueprint and generated credentials. | N, no switch reported |
 | 2026-12-18 | 4 | M4b | Live service | Astra 6.3 | High | Owner confirmed. High for credential review, Medium recommended for rollout. | Checked empty Neon schema and verified Render health and shared Demo. | N, no change |
+| 2026-12-18 | 6 | M11 | Verify production rollout | Astra 6.3 | High | Owner confirmed session. Medium recommended for verification, High for access review. | Render confirmed f725641 after CI. Owner metrics accessible and denied to Demo. | N, no switch reported |
 
 M0 owner's reason for selecting Medium is unknown, user to fill.
