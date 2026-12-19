@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "vite": "^7",
-    "@vitejs/plugin-react": "^5",
+    "@vitejs/plugin-react": "^6",
     "tailwindcss": "^4",
     "@tailwindcss/vite": "^4",
     "vitest": "^4",
