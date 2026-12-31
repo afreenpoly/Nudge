@@ -16,7 +16,7 @@ markupsafe==3.0.4
 packaging==26.4
 pluggy==1.7.0
 psycopg==3.3.10
-psycopg-binary==3.3.10
+psycopg-binary==3.3.11
 pydantic==2.14.4
 pydantic-core==2.50.5
 pygments==2.21.0
